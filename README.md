@@ -1,46 +1,68 @@
 # Quizlet → TSV
 
-Quizletの学習セットを、ブックマークレットで用語・定義の2列のTSVファイルに変換するツールです。外部APIやサーバーは不要です。
+**A client-side bookmarklet for exporting Quizlet flashcards to TSV.**
 
-**[ブックマークレットの登録ページ](https://quirune.github.io/quizlet-link-to-tsv/)**
+[Install bookmarklet](https://quirune.github.io/quizlet-link-to-tsv/) · [日本語](#日本語)
 
-## 使い方
+## Overview
 
-### Mac / PC
+Convert terms and definitions from a Quizlet study set already open in your browser into a portable tab-separated file, without a separate conversion server.
 
-1. 登録ページを開き、「Quizlet → TSV」ボタンをブックマークバーにドラッグします。
-2. Quizletの学習セットを開きます。
-3. 登録したブックマークをクリックしてTSVを保存します。
+## Features
 
-### iPhone / iPad（Safari）
+- Bookmarklet installation on desktop browsers and Safari on iPhone/iPad.
+- Extract terms and definitions from page-embedded JSON.
+- UTF-8 TSV with BOM, with terms in the first column and definitions in the second.
+- Filename derived from the study set title.
+- Conversion performed locally in the browser.
 
-1. 登録ページでブックマークレットのコードをコピーします。
-2. 共有メニューから登録ページをブックマークに追加します。
-3. ブックマークを編集し、名前を「Quizlet → TSV」、URLをコピーしたコードに置き換えます。
-4. Quizletの学習セットを開き、登録したブックマークをタップします。
+## Usage
 
-## 仕様
+### Desktop
 
-- 開いているQuizletページ内のJSONデータから用語・定義を抽出
-- UTF-8（BOM付き）、タブ区切り、1列目が用語、2列目が定義
-- 教材名をファイル名に使用
-- 変換はブラウザ内で完結
+1. Open the installation page.
+2. Drag the Quizlet → TSV button to the bookmarks bar.
+3. Open an accessible Quizlet study set and click the saved bookmarklet.
 
-## 構成
+### iPhone / iPad (Safari)
 
-- `index.html`：ブックマークレットの配布ページと変換処理
-- `api/convert.js`、`vercel.json`、`package.json`：旧API版のファイル（現行方式では不要）
+1. Copy the code on the installation page.
+2. Add the page to your bookmarks using Share.
+3. Edit the bookmark, name it Quizlet → TSV, and replace its URL with the copied code.
+4. Open the study set and tap the bookmark.
 
-GitHub Pagesで公開する場合は Settings → Pages で main ブランチの / (root) を選択します。
+## Implementation
 
-## 注意事項
+Plain HTML, CSS and JavaScript. The bookmarklet reads embedded JSON from the current page, extracts card sides, normalizes tabs and line breaks, and creates a downloadable Blob. GitHub Pages serves the installation page. The legacy Vercel API files are retained but are not needed for the bookmarklet.
 
-- 閲覧可能な学習セットのみ対象です。アクセス制限の回避は行いません。
-- Quizletのページ構造やブラウザの仕様によっては動作しない場合があります。
-- ブックマークレット版の実サイト・iOS実機での動作は未検証です。
-- 教材の権利とQuizletの利用条件を確認して使用してください。
-- Quizlet公式のツールではありません。
+## Development
 
-## ライセンス
+No build step is required for the installation page. Serve `index.html` using a static HTTP server. GitHub Pages can publish the root of the main branch.
 
-現時点でオープンソースライセンスは設定していません。
+## Limitations
+
+Only use study sets you are authorized to access and export. The tool does not bypass access restrictions. Quizlet page changes or browser restrictions may prevent extraction or download. Live-site and iOS-device verification of the bookmarklet is not documented.
+
+---
+
+## 日本語
+
+**Quizletの学習セットを、ブックマークレットでTSVに変換するツール。**
+
+[登録ページを開く](https://quirune.github.io/quizlet-link-to-tsv/)
+
+### 使い方
+
+PCでは登録ボタンをブックマークバーにドラッグします。iPhone・iPadではSafariでコードをコピーし、登録ページのブックマークのURLをそのコードに置き換えます。以降、Quizletの教材を開いた状態で登録したブックマークを押します。
+
+### 技術・仕様
+
+HTML・CSS・JavaScriptのみで構成。ページ内JSONから用語と定義を抽出し、UTF-8（BOM付き）の2列TSVをブラウザ内で生成します。外部変換APIは不要です。
+
+### 制限
+
+閲覧・書き出しが許可された教材のみを対象とし、アクセス制限の回避は行いません。ページ構造やブラウザによっては動作しない場合があります。実サイト・iOS実機での検証結果は未掲載です。
+
+## License & Attribution
+
+This is an independent tool, not affiliated with Quizlet. Respect the rights of study-set authors and Quizlet's terms. No open-source license has been selected.
