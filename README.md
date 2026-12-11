@@ -8,6 +8,10 @@
 
 Convert terms and definitions from a Quizlet study set already open in your browser into a portable tab-separated file, without a separate conversion server.
 
+## Motivation
+
+I simply wanted a lightweight tool that could turn a Quizlet study set into a TSV file without a complicated workflow. The bookmarklet is designed around that single task, keeping installation and conversion as simple as possible.
+
 ## Features
 
 - Bookmarklet installation on desktop browsers and Safari on iPhone/iPad.
@@ -50,6 +54,10 @@ Only use study sets you are authorized to access and export. The tool does not b
 **Quizletの学習セットを、ブックマークレットでTSVに変換するツール。**
 
 [登録ページを開く](https://quirune.github.io/quizlet-link-to-tsv/)
+
+### 開発のきっかけ
+
+Quizletの学習セットを手軽にTSVへ変換できるシンプルなツールが欲しかったため制作しました。機能を絞り、ブックマークレットで変換できるようにしています。
 
 ### 使い方
 
